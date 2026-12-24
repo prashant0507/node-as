@@ -7,41 +7,34 @@ const app = express();
 //     res.send("hello from the server");
 // })
 
-// This will only handle the GET call to /user
-app.get("/user", (req, res) => {
-    console.log(req.query);
-    res.send(
-        {
-            firstname: "prashant",
-            "lastname": "shrivastava",
-        }
-    )
-})
 
-app.get("/user/:userID", (req, res) => {
-    console.log(req.params);
-    res.send(
-        {
-            firstname: "ajay",
-            "lastname": "shrivastava",
-        }
-    )
-})
+app.get(
+  "/user",
+  (req, res, next) => {
+    console.log("Handling the route user!!");
+    next();
+  },
+  (req, res, next) => {
+    console.log("Handling the route user 2!!");
+    // res.send("2nd Response!!");
+    next();
+  },
 
-// This will only handle POST call to /user
-app.post("/user", (req, res) => {
-    res.send("Data saved")
-})
-
-// This will only handle DELETE call to /user
-app.delete("/user", (req, res) => {
-    res.send("Data Delete")
-})
-
-// This will match all the HTTP metho API calls to /test
-app.use("/test", (req, res) => {
-    res.send("hello from the server 222");
-})
+  (req, res, next) => {
+    console.log("Handling the route user 3!!");
+    // res.send("3rd Response!!");
+    next();
+  },
+  (req, res, next) => {
+    console.log("Handling the route user 4!!");
+    // res.send("4th Response!!");
+    next();
+  },
+  (req, res, next) => {
+    console.log("Handling the route user 5!!");
+    res.send("5th Response!!");
+  }
+);
 
 app.use("/", (req, res) => {
     res.send("hello from the server 111");

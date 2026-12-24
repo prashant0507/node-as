@@ -1,46 +1,53 @@
 # node-as
-node api, swagger, redis, mongo
+- node api, 
+- swagger, 
+- redis, 
+- mongo
 
 # project setup
-step1: npm init
-step2: npm i express (node_modules and package-lock.json file will create)
-step3: npm i -g nodemon (auto refresh)
+- step1: npm init
+- step2: npm i express (node_modules and package-lock.json file will create)
+- step3: npm i -g nodemon (auto refresh)
 
 # info
-^ carrot > ^4.19.2 (major.minor.patch)
-^: Auto update on 4.X.X (auto update on minor and patch version). to know exact version check package.lock.json file
+- ^ carrot > ^4.19.2 (major.minor.patch)
+    - ^: Auto update on 4.X.X (auto update on minor and patch version). to know exact version check package.lock.json file
+    - If there is no sign before version it will not auto update
+    - ~: 
 
-If there is no sign before version it will not auto update
-
-~: 
-
-patch: small changes, bugfix
-minor: minor feature updates and will support backward compatibility
-major: Major change, It can break your existing repo
+- patch: small changes, bugfix
+- minor: minor feature updates and will support backward compatibility
+- major: Major change, It can break your existing repo
 
 # commits
-> COMMIT#1
->> Create a repository <br/>
->> Initialize the repository <br/>
->> node_modules, package.json, package-lock.json <br/>
->> Install express <br/>
->> Create a server <br/>
->> Listen to port 7777 <br/>
->> Write request handlers for /test , / <br/>
->> Install nodemon and update scripts inside package.json <br/>
->> What are dependencies <br/>
->> What is the use of "-g" while npm install <br/>
->> Difference between caret and tilde ( ^ vs ~ ) <br/>
->> add CLAUDE.md <br/>
+- COMMIT#1
+    - Create a repository <br/>
+    - Initialize the repository <br/>
+    - node_modules, package.json, package-lock.json <br/>
+    - Install express <br/>
+    - Create a server <br/>
+    - Listen to port 7777 <br/>
+    - Write request handlers for /test , / <br/>
+    - Install nodemon and update scripts inside package.json <br/>
+    - What are dependencies <br/>
+    - What is the use of "-g" while npm install <br/>
+    - Difference between caret and tilde ( ^ vs ~ ) <br/>
+    - Add CLAUDE.md <br/>
 
-> COMMIT#2
->> Familier with postman <br/>
->> explore GET/POST/DELETE <br/>
->> http://localhost:3000/user?userId=101&city=gwalior (query ?userId=101&city=gwalior) <br/>
->> http://localhost:3000/user/1 (params /1 ) <br/>
->> read req.query <br/>
->> red req.params <br/>
->> app.get("/user", (req, res) => {}) <br/>
->> app.get("/user/:userID", (req,res) => {}) <br/>
->> app.post("/user", (req, res) => {}) <br/>
->> app.delete("/user", (req, res) => {}) <br/>
+- COMMIT#2
+    - Familier with postman <br/>
+    - explore GET/POST/DELETE <br/>
+    - http://localhost:3000/user?userId=101&city=gwalior (query ?userId=101&city=gwalior) <br/>
+    - http://localhost:3000/user/1 (params /1 ) <br/>
+    - Read req.query <br/>
+    - Read req.params <br/>
+    - app.get("/user", (req, res) => {}) <br/>
+    - app.get("/user/:userID", (req,res) => {}) <br/>
+    - app.post("/user", (req, res) => {}) <br/>
+    - app.delete("/user", (req, res) => {}) <br/>
+
+- COMMIT#3
+    - This is Route > "/user"
+    - This is Route Handler > (req, res) => { res.send("Data saved") })
+    - (req, res, next) : next will call to next route handler
+    - Can have multiple route handler
