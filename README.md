@@ -68,20 +68,28 @@
     - Error handling using app.use
     - wildcard error route always should be in end
 
-- COMMIT#6 - ()    
+- COMMIT#6 - (Initialize the DB, Create User Schema, Connection of DB)    
     - Go to mongo db website
     - create free M0 cluster
     - Create a user
     - Get the connection string
-
+    <br/>
+    <br/>
     - install mongodb compass 
     - Create DB and collection in compass
     - Single cluster can have multiple database
     - install mongoose library
     - make database connection with app
     - call the connectDB function and connect to DB before starting app
-
+    <br/>
+    <br/>
     - Create UserSchema and user model
     - don't touch auto created field like _id and __v
-
+    <br/>
+    <br/>
     - Create POST /signup
+
+- COMMIT#7 - (dynamic payload)    
+    - app.use(express.json()) is required to read req.body otherwise will give undefined
+    - Make your signup api dynamic to rcv data from postman
+       

@@ -4,17 +4,12 @@ const User = require('./models/user');
 
 const app = express();
 
+// to read req.body otherwise it will give undefined
+app.use(express.json());
+
 app.post("/signup", async (req, res) => {
-    const userObj = {
-        "firstName": "pankaj",
-        "lastName": "shrivastva",
-        "emailId": "test@gmail.com",
-        "password": "test123G",
-        "age": "36",
-        "gender": "male"
-    }
     try {
-        const user = new User(userObj);
+        const user = new User(req.body);
         await user.save(); // return promise
         res.send("user save successfully");
     } catch(err) {
