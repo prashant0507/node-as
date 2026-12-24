@@ -8,7 +8,7 @@
 - step1: npm init
 - step2: npm i express (node_modules and package-lock.json file will create)
 - step3: npm i -g nodemon (auto refresh)
-
+- step4: npm i mongoose
 # info
 - ^ carrot > ^4.19.2 (major.minor.patch)
     - ^: Auto update on 4.X.X (auto update on minor and patch version). to know exact version check package.lock.json file
@@ -62,8 +62,26 @@
     - How to apply middleware for all admin routes
     - How to apply middleware for specific routes /user
 
- - COMMIT#5 - (Error Handling)    
+- COMMIT#5 - (Error Handling)    
     - Error Handling
     - Always use try/catch
     - Error handling using app.use
     - wildcard error route always should be in end
+
+- COMMIT#6 - ()    
+    - Go to mongo db website
+    - create free M0 cluster
+    - Create a user
+    - Get the connection string
+
+    - install mongodb compass 
+    - Create DB and collection in compass
+    - Single cluster can have multiple database
+    - install mongoose library
+    - make database connection with app
+    - call the connectDB function and connect to DB before starting app
+
+    - Create UserSchema and user model
+    - don't touch auto created field like _id and __v
+
+    - Create POST /signup
