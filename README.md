@@ -19,18 +19,28 @@ minor: minor feature updates and will support backward compatibility
 major: Major change, It can break your existing repo
 
 # commits
-COMMIT#1
-Create a repository
-Initialize the repository
-node_modules, package.json, package-lock.json
-Install express
-Create a server
-Listen to port 7777
-Write request handlers for /test , /
-Install nodemon and update scripts inside package.json
-What are dependencies
-What is the use of "-g" while npm install
-Difference between caret and tilde ( ^ vs ~ )
-add CLAUDE.md
+> COMMIT#1
+>> Create a repository <br/>
+>> Initialize the repository <br/>
+>> node_modules, package.json, package-lock.json <br/>
+>> Install express <br/>
+>> Create a server <br/>
+>> Listen to port 7777 <br/>
+>> Write request handlers for /test , / <br/>
+>> Install nodemon and update scripts inside package.json <br/>
+>> What are dependencies <br/>
+>> What is the use of "-g" while npm install <br/>
+>> Difference between caret and tilde ( ^ vs ~ ) <br/>
+>> add CLAUDE.md <br/>
 
-COMMIT#2
+> COMMIT#2
+>> Familier with postman <br/>
+>> explore GET/POST/DELETE <br/>
+>> http://localhost:3000/user?userId=101&city=gwalior (query ?userId=101&city=gwalior) <br/>
+>> http://localhost:3000/user/1 (params /1 ) <br/>
+>> read req.query <br/>
+>> red req.params <br/>
+>> app.get("/user", (req, res) => {}) <br/>
+>> app.get("/user/:userID", (req,res) => {}) <br/>
+>> app.post("/user", (req, res) => {}) <br/>
+>> app.delete("/user", (req, res) => {}) <br/>
