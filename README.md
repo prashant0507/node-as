@@ -51,3 +51,11 @@
     - This is Route Handler > (req, res) => { res.send("Data saved") })
     - (req, res, next) : next will call to next route handler
     - Can have multiple route handler
+
+- COMMIT#4    
+    - Middleware
+    - Why Middleware: exa, we have to check is user authenticate so we check logic in middleware instead of each route
+    - Middleware for admin
+    - Middleware for user
+    - How to apply middleware for all admin routes
+    - How to apply middleware for specific routes /user
