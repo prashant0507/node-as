@@ -73,23 +73,28 @@
     - create free M0 cluster
     - Create a user
     - Get the connection string
-    <br/>
-    <br/>
     - install mongodb compass 
     - Create DB and collection in compass
     - Single cluster can have multiple database
     - install mongoose library
     - make database connection with app
     - call the connectDB function and connect to DB before starting app
-    <br/>
-    <br/>
     - Create UserSchema and user model
     - don't touch auto created field like _id and __v
-    <br/>
-    <br/>
     - Create POST /signup
 
 - COMMIT#7 - (dynamic payload)    
     - app.use(express.json()) is required to read req.body otherwise will give undefined
     - Make your signup api dynamic to rcv data from postman
+
+- COMMIT#8 - (explore DELETE/PATCH/GET and some model of mongoose)     
+    - Read patch vs put
+    - Model.find({}) // all data
+    - Model.find({emailId: userEmail}) // specific condition data, return array
+    - Model.findOne({emailId: userEmail}) // return single doc instead of array
+    - Model.findByIdAndDelete(req.body.userId)
+    - Model.findByIdAndUpdate({_id: req.body.userId}, req.body)
+    - Model.findOneAndUpdate({emailId: req.body.emailId}, data)
+    - UsModeler.findByIdAndUpdate({_id: userId}, data, {returnDocument: 'before'}); // return doc before updated
+    - Model.findByIdAndUpdate({_id: userId}, data, {returnDocument: 'after'}); // return doc after update
        
