@@ -45,17 +45,25 @@
     - app.get("/user/:userID", (req,res) => {}) <br/>
     - app.post("/user", (req, res) => {}) <br/>
     - app.delete("/user", (req, res) => {}) <br/>
+    - order matter in route
+    - wildcard route always should be in end ("/", (re, res) => {})
 
-- COMMIT#3
+- COMMIT#3 - (Route hanler and next)
     - This is Route > "/user"
     - This is Route Handler > (req, res) => { res.send("Data saved") })
     - (req, res, next) : next will call to next route handler
     - Can have multiple route handler
 
-- COMMIT#4    
+- COMMIT#4 - (Middleware)    
     - Middleware
     - Why Middleware: exa, we have to check is user authenticate so we check logic in middleware instead of each route
     - Middleware for admin
     - Middleware for user
     - How to apply middleware for all admin routes
     - How to apply middleware for specific routes /user
+
+ - COMMIT#5 - (Error Handling)    
+    - Error Handling
+    - Always use try/catch
+    - Error handling using app.use
+    - wildcard error route always should be in end

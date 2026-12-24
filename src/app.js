@@ -1,28 +1,29 @@
 const express = require('express');
 
 const app = express();
-const { adminAuth, userAuth } = require("./middleware/auth")
 
-// Handle auth Middleware for all GET, POST, DELTE
-// Will work only for /admin path not for other path like /user
-app.use("/admin", adminAuth);
+// if using try/catch
+// app.get("/user", (req, res) => {
+//     try {
+//         // Logic of DB Call and get the user data
+//         throw new Error("error");
+//         res.send("user data")
+//     } catch(err){
+//         res.status(500).send("something wend wrong");
+//     }
+// });
 
-app.get("/admin/all", (req, res) => {
-    res.send("All data get");
-})
 
-app.delete("/admin/user", (req, res) => {
-    res.send("delete");
-})
+app.get("/user", (req, res) => {
+    // Logic of DB Call and get the user data
+    throw new Error("error");
+    res.send("user data")
+});
 
-// This is also fine for specific route
-app.get("/user/all", userAuth, (req, res) => {
-    res.send("All data get");
-})
-
-// Here auth is not required
-app.get("/user/login", (req, res) => {
-    res.send("All data get");
+app.use("/", (err, req, res, next) => {
+    if(err) {
+        res.status(500).send("something wend wrong");
+    }
 })
 
 -
