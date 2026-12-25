@@ -10,6 +10,7 @@
 - step3: npm i -g nodemon (auto refresh)
 - step4: npm i mongoose
 - step5: npm i validator
+- step6: npm i bcrypt
 # info
 - ^ carrot > ^4.19.2 (major.minor.patch)
     - ^: Auto update on 4.X.X (auto update on minor and patch version). to know exact version check package.lock.json file
@@ -109,3 +110,11 @@
     - improve DB schema
     - install validator library - https://www.npmjs.com/package/validator
     - explore validator library
+
+- COMMIT#10 - (Encrypt password)
+    - https://www.npmjs.com/package/bcrypt for password
+    - validation for /signup
+    - await bcrypt.hash(password, 10); // during signup
+    - await bcrypt.compare(password, user.password) // during login or reset
+    - implement validation.js
+    - add /login api

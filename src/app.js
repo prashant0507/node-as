@@ -1,6 +1,8 @@
 const express = require('express');
 const connectDB = require("./config/database");
 const User = require('./models/user');
+const { validateSignUpData } = require("./utils/validation");
+const bcrypt = require('bcrypt');
 
 const app = express();
 
@@ -9,9 +11,50 @@ app.use(express.json());
 
 app.post("/signup", async (req, res) => {
     try {
-        const user = new User(req.body);
+        // validation of data
+        // Encrypt the pass
+        validateSignUpData(req);
+
+        const {firstName, lastName, emailId, password} = req.body;
+
+        //encrypt the password
+        const passwordHash = await bcrypt.hash(password, 10);
+
+        const user = new User({
+            firstName,
+            lastName,
+            emailId,
+            password: passwordHash
+        });
+        console.log(user);
         await user.save(); // return promise
         res.send("user save successfully");
+    } catch(err) {
+        res.status(400).send("Error saving the user" + err.message)
+    }
+})
+
+// login
+app.post("/login", async (req, res) => {
+    try {
+        const {emailId, password} = req.body;
+
+        const user = await User.findOne({
+            emailId: emailId
+        })
+
+        if(!user) {
+            throw new Error("User doesn't exist")
+        }
+
+        const isPasswordValid = await bcrypt.compare(password, user.password);
+        if (isPasswordValid) {
+            res.send("user login successfully");
+        } else {
+            throw new Error("invalid credential");
+        }
+
+        
     } catch(err) {
         res.status(400).send("Error saving the user" + err.message)
     }
