@@ -9,6 +9,7 @@
 - step2: npm i express (node_modules and package-lock.json file will create)
 - step3: npm i -g nodemon (auto refresh)
 - step4: npm i mongoose
+- step5: npm i validator
 # info
 - ^ carrot > ^4.19.2 (major.minor.patch)
     - ^: Auto update on 4.X.X (auto update on minor and patch version). to know exact version check package.lock.json file
@@ -95,6 +96,16 @@
     - Model.findByIdAndDelete(req.body.userId)
     - Model.findByIdAndUpdate({_id: req.body.userId}, req.body)
     - Model.findOneAndUpdate({emailId: req.body.emailId}, data)
-    - UsModeler.findByIdAndUpdate({_id: userId}, data, {returnDocument: 'before'}); // return doc before updated
+    - Model.findByIdAndUpdate({_id: userId}, data, {returnDocument: 'before'}); // return doc before updated
     - Model.findByIdAndUpdate({_id: userId}, data, {returnDocument: 'after'}); // return doc after update
        
+- COMMIT#9 - (explore DB Schema, validation)
+    - add validation without library like gender
+    - default option
+    - required
+    - validation gender
+    - timestamp
+    - runValidators: true : run validation on existing record
+    - improve DB schema
+    - install validator library - https://www.npmjs.com/package/validator
+    - explore validator library

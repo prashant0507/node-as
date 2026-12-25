@@ -56,23 +56,51 @@ app.delete("/user", async(req, res) => {
 })
 
 // Update
-app.patch("/user", async(req, res) => {
+app.patch("/user/:userId", async(req, res) => {
     try {
-        const userId = req.body.userId; //userId not part of schema, so it will ignore, there is no key with this name
+        const userId = req.params.userId;
+        console.log(userId);
         const data = req.body;
-        const user = await User.findByIdAndUpdate({_id: userId}, data, {returnDocument: 'before'}); // returnDocument:'after', return doc after update, 
+
+        const ALLOWED_UPDATES = ["photoUrl", "about", "skills", "age", "gender"];
+        const isUpdatedAllowed = Object.keys(data).every((key) => {
+            return ALLOWED_UPDATES.includes(key)
+        })
+
+        console.log(isUpdatedAllowed);
+
+        if(!isUpdatedAllowed) {
+            throw new Error("Update not allowed");
+        }
+
+        if(data?.skills.length > 10) {
+            throw new Error("skill can not be more than 10");
+        }
+
+        console.log(data?.skills.length);
+        
+        const user = await User.findByIdAndUpdate({_id: userId}, data, {
+            returnDocument: 'before',
+            runValidators: true // allow run validator for existing record
+        }); // returnDocument:'after', return doc after update, 
+        
         //await User.findOneAndUpdate({emailId: userId}, data);
-        console.log(user);
+
         res.send("Record update successfully");
     } catch (err) {
-        res.status(400).send("Record not Updated: " + err);
+        res.status(400).send("11Record not Updated: " + err);
     }
 })
 
 
 connectDB()
-.then(() => {
+.then(async() => {
     console.log('Database connected');
+    
+    // one-time: make sure the unique index on emailId exists
+    await User.syncIndexes();
+    console.log('Indexes synced');
+
     app.listen(3000, () => {
         console.log('server is up');
     });
