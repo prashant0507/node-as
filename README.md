@@ -11,6 +11,9 @@
 - step4: npm i mongoose
 - step5: npm i validator
 - step6: npm i bcrypt
+- npm i cookie-parser (https://www.npmjs.com/package/cookie-parser - To read cookies)
+- npm i jsonwebtoken (https://www.npmjs.com/package/jsonwebtoken)
+
 # info
 - ^ carrot > ^4.19.2 (major.minor.patch)
     - ^: Auto update on 4.X.X (auto update on minor and patch version). to know exact version check package.lock.json file
@@ -118,3 +121,16 @@
     - await bcrypt.compare(password, user.password) // during login or reset
     - implement validation.js
     - add /login api
+
+- COMMIT#11 - (JWT/cookies)    
+    - whenever login happen, server create token and attach in the cookies and send back 
+    - Now cookies will be stored by the browser
+    - any request which is coming up next that cookie will be send along
+    - We will validate once again and will perform the task 
+    - https://www.jwt.io/
+    - jwt contain three part (first part is header, second part is payload and third part is signature)
+    - https://www.npmjs.com/package/jsonwebtoken
+    - set cookie and get cookie
+    - in login API create jwt token
+    - read cookies inside profile
+    - app.use(cookieParser())
