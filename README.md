@@ -153,3 +153,9 @@
     - Group multiple routes under respective router 
     - Seprate the API under routes folder
     - import these routes under app.js
+
+- COMMIT#15 - (/logout, /profile/edit, res.json)    
+    - /logout API
+    - /profile/edit
+    - Use res.json instead of res.send()
+    - IMPORTANT - Make you validate all data in every POST and PATCH APIs

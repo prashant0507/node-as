@@ -58,4 +58,11 @@ authRouter.post("/login", async (req, res) => {
     }
 });
 
+authRouter.post("/logout", async (req, res) => {
+    res.cookie("token", null, { 
+        maxAge: 7 * 24 * 60 * 60 * 1000 
+    });
+    res.send("Logout successfully");
+});
+
 module.exports = authRouter;
