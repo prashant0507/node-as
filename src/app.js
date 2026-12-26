@@ -5,6 +5,7 @@ const { validateSignUpData } = require("./utils/validation");
 const bcrypt = require('bcrypt');
 const cookieParser = require('cookie-parser');
 const jwt = require('jsonwebtoken');
+const { userAuth } = require("./middleware/auth");
 
 const app = express();
 
@@ -53,8 +54,10 @@ app.post("/login", async (req, res) => {
 
         const isPasswordValid = await bcrypt.compare(password, user.password);
         if (isPasswordValid) {
-            const token = await jwt.sign({ _id: user._id }, 'test123G');
-            res.cookie("token", token);
+            const token = await jwt.sign({ _id: user._id }, 'test123G', {
+                expiresIn: "1d"
+            });
+            res.cookie("token", token, { maxAge: 7 * 24 * 60 * 60 * 1000 }); // maxAge or expire
             res.send("user login successfully");
         } else {
             throw new Error("invalid credential");
@@ -66,100 +69,19 @@ app.post("/login", async (req, res) => {
     }
 });
 
-app.get("/profile", async(req, res) => {
+app.get("/profile", userAuth, async(req, res) => {
     try {
-        const cookies = req.cookies;
-        const { token } = cookies;
-        if(!token) {
-            throw new console.error("invalid token");
-        }
-        const decode_msg = await jwt.verify(token, 'test123G');
-        const {_id} = decode_msg;
-        console.log("loggedin user" + _id);
-        const user = await User.findById(_id);
-        if(!user) {
-            throw new error("user doesn't exist");
-        }
+        const user = req.user;
         res.send(user);
     } catch(err) {
         res.status(400).send("invalid request " + err.message)
     }
 })
 
-// Find user by email
-app.get("/user", async (req, res) => {
-    try {
-        const userEmail = req.body.emailId;
-        const user = await User.find({emailId: userEmail}); // return promise
-        // const user = await User.findOne({emailId: userEmail}); // return promise, single doc instead of array so length check will not work
-        if (user.length > 0) {
-            res.send(user);
-        } else {
-            res.status(400).send("User not found " + err.message)
-        }
-        
-    } catch(err) {
-        res.status(400).send("User not found " + err.message);
-    }
-});
-
-// Feed API - get all the users
-app.get("/feed", async (req, res) => {
-    try {
-        const users = await User.find({}); // return promise
-        res.send(users);
-    } catch(err) {
-        res.status(400).send("Error saving the user" + err.message)
-    }
-});
-
-// Delete
-app.delete("/user", async(req, res) => {
-    try {
-        const userId = req.body.userId;
-        await User.findByIdAndDelete(userId);
-        res.send("Record delete");
-    } catch (err) {
-        res.status(400).send("Record not Deleted " + err);
-    }
-});
-
-// Update
-app.patch("/user/:userId", async(req, res) => {
-    try {
-        const userId = req.params.userId;
-        console.log(userId);
-        const data = req.body;
-
-        const ALLOWED_UPDATES = ["photoUrl", "about", "skills", "age", "gender"];
-        const isUpdatedAllowed = Object.keys(data).every((key) => {
-            return ALLOWED_UPDATES.includes(key)
-        })
-
-        console.log(isUpdatedAllowed);
-
-        if(!isUpdatedAllowed) {
-            throw new Error("Update not allowed");
-        }
-
-        if(data?.skills.length > 10) {
-            throw new Error("skill can not be more than 10");
-        }
-
-        console.log(data?.skills.length);
-        
-        const user = await User.findByIdAndUpdate({_id: userId}, data, {
-            returnDocument: 'before',
-            runValidators: true // allow run validator for existing record
-        }); // returnDocument:'after', return doc after update, 
-        
-        //await User.findOneAndUpdate({emailId: userId}, data);
-
-        res.send("Record update successfully");
-    } catch (err) {
-        res.status(400).send("11Record not Updated: " + err);
-    }
-});
+app.post("/sendConnectionRequest", userAuth, async(req, res) => {
+    const user = req.user;
+    res.send(user.firstName + "send the request");
+})
 
 
 connectDB()

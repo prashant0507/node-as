@@ -134,3 +134,11 @@
     - in login API create jwt token
     - read cookies inside profile
     - app.use(cookieParser())
+
+- COMMIT#12 - (JWT/cookies) 
+    - Create auth middleware
+    - Update /profile api
+    - Create /sendConnectionRequest
+    - Add expire time in token
+    - Add expire time in cookies
+    - Add auth middleware
