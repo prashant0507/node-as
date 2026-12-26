@@ -148,3 +148,8 @@
     - Create userSchema method for getJWT()
     - Create userSchema method for compare(passwordInputByUser, hashPassword)
     - Update /login api
+
+- COMMIT#14 - (api and express router)    
+    - Group multiple routes under respective router 
+    - Seprate the API under routes folder
+    - import these routes under app.js
