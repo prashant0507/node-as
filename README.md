@@ -135,10 +135,16 @@
     - read cookies inside profile
     - app.use(cookieParser())
 
-- COMMIT#12 - (JWT/cookies) 
+- COMMIT#12 - (Auth middleware, expired Token and Cookies, Apply middleware on profile) 
     - Create auth middleware
     - Update /profile api
     - Create /sendConnectionRequest
     - Add expire time in token
     - Add expire time in cookies
     - Add auth middleware
+
+- COMMIT#13 - (moongose schema method)
+    - Never use Arrow function for schema method
+    - Create userSchema method for getJWT()
+    - Create userSchema method for compare(passwordInputByUser, hashPassword)
+    - Update /login api
