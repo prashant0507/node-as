@@ -159,3 +159,10 @@
     - /profile/edit
     - Use res.json instead of res.send()
     - IMPORTANT - Make you validate all data in every POST and PATCH APIs
+
+- COMMIT#16 - (/connectionRequest, add validation by enum, use schema.pre)
+    - New model for connectionRequest
+    - Add validation by enum on gender under user model and remove custom validation
+    - schema.pre => https://mongoosejs.com/docs/middleware.html#pre
+    - add some more validation (sender and receiver can not same, if person A send request to B, B can not send the request to A)
+    - 
