@@ -69,6 +69,11 @@ const userSchema = new mongoose.Schema({
 {timestamps: true}
 );
 
+// EXAMPLE OF COMPUND INDEX
+// If you have to serach result based on two fields or more that place we can use compund index
+// Suppose this code in routes/user.js >  User.find({firstName: 1, lastName: 1})
+// userSchema.index({firstName: 1, lastName: 1}) // 1 = ASC, -1 = DSC
+
 userSchema.methods.getJWT = async function() {
     const user = this;
     const token = await jwt.sign({ _id: user._id }, 'test123G', {

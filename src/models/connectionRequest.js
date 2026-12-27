@@ -21,6 +21,10 @@ const connectionRequestSchema = new mongoose.Schema({
 {timestamps: true}
 );
 
+// compoundIndex 
+// If you have to serach result based on two fields or more that place we can use compund index
+connectionRequestSchema.index({fromUserId: 1, toUserId: 1}), // 1 = ASC, -1 = DSC
+
 connectionRequestSchema.pre("save", function () {
   const connectionRequest = this;
   // Check if the fromUserId is same as toUserId

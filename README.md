@@ -165,4 +165,15 @@
     - Add validation by enum on gender under user model and remove custom validation
     - schema.pre => https://mongoosejs.com/docs/middleware.html#pre
     - add some more validation (sender and receiver can not same, if person A send request to B, B can not send the request to A)
-    - 
+    - $or in mongo
+
+- COMMIT#17 - (compoundIndex)
+    - We are using many times Model.findOne({emailId: emailId}) for get the records so we can use index on this field   
+    - mongoDB automatically create index for unique: true, field   
+    - manual way index: true
+    - Exa. of compoundIndex =>  schema.index({firstName: 1, lastName: 1}) // 1 = ASC, -1 = DSC
+    - Not apply index for all field
+    - https://mongoosejs.com/docs/production/indexes.html
+
+- COMMIT#18 - (review api)    
+    - Implement /request/review/:status/:requestId
