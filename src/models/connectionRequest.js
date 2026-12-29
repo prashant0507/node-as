@@ -8,6 +8,7 @@ const connectionRequestSchema = new mongoose.Schema({
     },
     toUserId: {
         type: mongoose.Schema.ObjectId,
+        ref: "User", // Ref to the user Collection
         required: true,
     },
     status: {

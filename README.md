@@ -186,3 +186,8 @@
     - ref: "User" // Reference to the user collection
     - Modification in /user/requests/received to fetch firstName and lastName using Ref feature
     - Implement populate and ref
+
+- COMMIT#21 - (Implement ref/populate on both toUserId and fromUserId, create /user/connections)    
+    - List all connection API /user/connections
+    - Implement ref/populate on toUserId also
+    - In this api get data from both kind of ref/populate toUserId and fromUserId
