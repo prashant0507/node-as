@@ -15,7 +15,7 @@
 - POST /request/review/:status/:requestId
 
 ## userRouter
-- GET /user/connection
+- GET /user/requests/received
 - GET /user/requests
 - GET /user/feed - Gets you yje profiles of other users on platform
 
