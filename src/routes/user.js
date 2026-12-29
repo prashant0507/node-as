@@ -9,7 +9,8 @@ userRouter.get("/user/requests/received", userAuth, async(req, res) => {
         const connectionRequests = await ConnectionRequest.find({
             toUserId: loggedInUser._id,
             status: "interested"
-        })
+        }).populate("fromUserId", ["firstName", "lastName"]); // if we will not pass firstName and lastName will get whole data
+        // .populate("fromUserId", "firstName lastName"]); // This is also valid
         res.json({
             message: "Data fetch successfully",
             data: connectionRequests

@@ -179,4 +179,10 @@
     - Implement /request/review/:status/:requestId
 
 - COMMIT#19 - (/user/requests/received)
-    - Implement => /user/requests/received    
+    - Implement => /user/requests/received  
+
+- COMMIT#20 - (relation b/w two collection using ref, populate)
+    - Relation b/w of two collection (connectionRequestSchema and userSchema)
+    - ref: "User" // Reference to the user collection
+    - Modification in /user/requests/received to fetch firstName and lastName using Ref feature
+    - Implement populate and ref
