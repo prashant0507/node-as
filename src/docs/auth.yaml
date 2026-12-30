@@ -1,0 +1,50 @@
+paths:
+  /signup:
+    post:
+      tags: [Auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [firstName, lastName, emailId, password]
+              properties:
+                firstName: { type: string, example: Virat }
+                lastName: { type: string, example: Kohli }
+                emailId: { type: string, format: email, example: "virat@example.com" }
+                password: { type: string, format: password, example: "Virat@123" }
+      responses:
+        200:
+          description: User saved
+        400:
+          description: Validation error or duplicate email
+
+  /login:
+    post:
+      tags: [Auth]
+      summary: Log in and set the token cookie
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [emailId, password]
+              properties:
+                emailId: { type: string, format: email, example: "virat@example.com" }
+                password: { type: string, format: password, example: "Virat@123" }
+      responses:
+        200:
+          description: Login successful, token cookie set
+        400:
+          description: Invalid credentials
+
+  /logout:
+    post:
+      tags: [Auth]
+      summary: Log out and clear the token cookie
+      responses:
+        200:
+          description: Logged out

@@ -13,6 +13,8 @@
 - step6: npm i bcrypt
 - npm i cookie-parser (https://www.npmjs.com/package/cookie-parser - To read cookies)
 - npm i jsonwebtoken (https://www.npmjs.com/package/jsonwebtoken)
+- npm i swagger-jsdoc (https://www.npmjs.com/package/swagger-jsdoc)
+- npm i swagger-ui-express (https://www.npmjs.com/package/swagger-ui-express)
 
 # info
 - ^ carrot > ^4.19.2 (major.minor.patch)
@@ -191,3 +193,26 @@
     - List all connection API /user/connections
     - Implement ref/populate on toUserId also
     - In this api get data from both kind of ref/populate toUserId and fromUserId
+
+- COMMIT#22 - (Implement Swagger)    
+    - Created swagger.md 
+    - Updated CLAUDE.md
+    - https://www.npmjs.com/package/swagger-jsdoc
+    - https://www.npmjs.com/package/swagger-ui-express
+    - components (swagger.js): 
+        - the container for definitions you want to reuse across APIs. It's a fixed keyword from the OpenAPI standard, so you can't rename it.
+    - securitySchemes (swagger.js):
+        - It tells Swagger how your API knows who is logged in: through a cookie named token.
+        - apiKey is just OpenAPI's category name. You don't need an actual API key; here the value is your JWT
+    - schemas (swagger.js):
+        - schemas holds named descriptions of your data objects: which fields they have and what type each one is.
+        - Your swagger.js has two, User and ConnectionRequest.
+        - You can ref (inside yaml file) this schema from yaml file ($ref: "#/components/schemas/User")
+    - apis (swagger.js):
+        - absolute path, so it works from whichever folder you start node in   
+        - apis: [path.join(__dirname, "../docs/*.yaml")] 
+        - under doc file we will create yaml file respect to every routes file (routes/auth.js > docs/auth.yaml)
+        - We created all yaml file manually. and AI also suggested manual is the correct approach
+    - url for swagger - http://localhost:3000/api-docs/#/
+
+

@@ -21,9 +21,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `PATCH /user/:userId` only accepts fields listed in `ALLOWED_UPDATES` inside the handler.
 - Every handler wraps its work in try/catch and responds with status 400 and the error message.
 
+## Swagger
+
+- Read `swagger.md` before adding or changing an API, and update `src/docs/*.yaml` in the same change.
+- API docs are hand-written YAML in `src/docs/`, one file per router. `src/config/swagger.js` builds the spec. `@openapi` comments in `src/routes/` are not read.
+
 ## Project context from README
 
-- The README describes the project as "node api, swagger, redis, mongo". None of Swagger, Redis or MongoDB is wired up in the code yet, and they are not in `package.json`.
+- The README describes the project as "node api, swagger, redis, mongo". Redis is not wired up in the code yet and is not in `package.json`. MongoDB and Swagger are wired up (see below).
 - The version-range notes in the README (caret vs tilde) are general npm background, not project conventions.
 
 

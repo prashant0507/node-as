@@ -1,0 +1,60 @@
+paths:
+  /user/requests/received:
+    get:
+      tags: [User]
+      summary: Pending requests received by the logged-in user
+      security:
+        - cookieAuth: []
+      responses:
+        200:
+          description: List of pending requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string, example: Data fetch successfully }
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        _id: { type: string, description: Use as requestId in the review API }
+                        fromUserId:
+                          type: object
+                          properties:
+                            _id: { type: string }
+                            firstName: { type: string }
+                            lastName: { type: string }
+                        toUserId: { type: string }
+                        status: { type: string, example: interested }
+                        createdAt: { type: string, format: date-time }
+                        updatedAt: { type: string, format: date-time }
+        400:
+          description: Not authenticated
+
+  /user/connections:
+    get:
+      tags: [User]
+      summary: Accepted connections of the logged-in user
+      security:
+        - cookieAuth: []
+      responses:
+        200:
+          description: List of connected users
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string, example: List all connection }
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        _id: { type: string }
+                        firstName: { type: string }
+                        lastName: { type: string }
+        400:
+          description: Not authenticated

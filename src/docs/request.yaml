@@ -1,0 +1,62 @@
+paths:
+  /request/send/{status}/{toUserId}:
+    post:
+      tags: [Connection Request]
+      summary: Send or ignore a connection request
+      security:
+        - cookieAuth: []
+      parameters:
+        - in: path
+          name: status
+          required: true
+          schema: { type: string, enum: [interested, ignore] }
+        - in: path
+          name: toUserId
+          required: true
+          description: _id of the user receiving the request
+          schema: { type: string }
+      responses:
+        200:
+          description: Request saved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string }
+                  data:
+                    $ref: "#/components/schemas/ConnectionRequest"
+        400:
+          description: Invalid status, request already exists, sending to yourself or not authenticated
+        404:
+          description: User not found
+
+  /request/review/{status}/{requestId}:
+    post:
+      tags: [Connection Request]
+      summary: Accept or reject a received request
+      security:
+        - cookieAuth: []
+      parameters:
+        - in: path
+          name: status
+          required: true
+          schema: { type: string, enum: [accepted, rejected] }
+        - in: path
+          name: requestId
+          required: true
+          description: _id of the connection request, not of the user
+          schema: { type: string }
+      responses:
+        200:
+          description: Request reviewed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string }
+                  data:
+                    $ref: "#/components/schemas/ConnectionRequest"
+        400:
+          description: Invalid status, request not found or not authenticated

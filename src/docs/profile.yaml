@@ -1,0 +1,55 @@
+paths:
+  /profile/view:
+    get:
+      tags: [Profile]
+      summary: View the logged-in user's profile
+      security:
+        - cookieAuth: []
+      responses:
+        200:
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        400:
+          description: Not authenticated
+
+  /profile/edit:
+    patch:
+      tags: [Profile]
+      summary: Edit the logged-in user's profile
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                firstName: { type: string }
+                lastName: { type: string }
+                emailId: { type: string, format: email }
+                photoUrl: { type: string, format: uri }
+                gender: { type: string, enum: [male, female] }
+                age: { type: integer, minimum: 18 }
+                about: { type: string }
+                skills: { type: array, items: { type: string } }
+            example:
+              about: I love Node.js
+              skills: [node, mongodb]
+      responses:
+        200:
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string }
+                  data:
+                    $ref: "#/components/schemas/User"
+        400:
+          description: Invalid field, validation error or not authenticated
