@@ -32,8 +32,8 @@ userRouter.get("/user/connections", userAuth, async(req, res) => {
 
         // connectionRequests - will give all information with fromUserId Object but I need only fromUserId Object 
         const data =  connectionRequests.map((row) => {
-            // can not comapre directly _id so will have to use toString() or other allowed option
-            if(row.fromUserId.toString() === loggedInUser._id.toString()) {
+            // can not comapre directly _id so will have to use toString() or equals
+            if(row.fromUserId._id.equals(loggedInUser._id)) {
                 return row.toUserId;
             }
             return row.fromUserId

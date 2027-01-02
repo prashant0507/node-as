@@ -71,7 +71,7 @@ requestRouter.post("/request/review/:status/:requestId", userAuth, async(req, re
         // CHECK THE STATUS 
         const allowedStatus = ["accepted", "rejected"];
         if(!allowedStatus.includes(status)) {
-            res.status(400).json({
+            return res.status(400).json({
                 message: "status not allowed"
             })
         }
@@ -84,7 +84,7 @@ requestRouter.post("/request/review/:status/:requestId", userAuth, async(req, re
         })
 
         if(!connectionRequest) {
-            res.status(400).json({
+            return res.status(400).json({
                 message: "connection request not found"
             })
         }

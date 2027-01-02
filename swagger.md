@@ -92,5 +92,3 @@ It lists the documented paths, or throws if a YAML file cannot be parsed.
 
 ## Known issues
 - `GET /profile/view` and `PATCH /profile/edit` return the password hash.
-- `GET /user/connections` returns your own details instead of the other user's for requests you sent. It compares a populated document using `toString()`.
-- `POST /request/review` is missing `return` after its error responses.

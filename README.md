@@ -232,4 +232,8 @@
     - Create config file for redis
     - Add in app.js
 
+- COMMIT#24 - (Fixed api known issue)
+    - Fixed in routes/request.js api    
+    - Fixed in routes/user.js api
+    - Fixed both issue as per swagger.md
 
