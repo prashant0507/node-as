@@ -226,7 +226,7 @@
         - We created all yaml file manually. and AI also suggested manual is the correct approach
     - url for swagger - http://localhost:3000/api-docs/#/
 
-- COMMIT#23 - (Redis)
+- COMMIT#23 - (Redis - part 1)
     - Setup for redis server
     - Setup for redis client
     - Create config file for redis
@@ -236,4 +236,9 @@
     - Fixed in routes/request.js api    
     - Fixed in routes/user.js api
     - Fixed both issue as per swagger.md
+
+- COMMIT#25 - (Redis cache common function setup - part 2)    
+    - Create common Get, Set, Delete method
+    - Set 5 min expired
+    - We can use these common method for all of the places 
 
