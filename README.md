@@ -15,12 +15,23 @@
 - npm i jsonwebtoken (https://www.npmjs.com/package/jsonwebtoken)
 - npm i swagger-jsdoc (https://www.npmjs.com/package/swagger-jsdoc)
 - npm i swagger-ui-express (https://www.npmjs.com/package/swagger-ui-express)
+- Check redis setup
+
+# redis setup
+- Redis server Setup  
+    - brew install redis (install redis server and cli tools, need to run once)
+    - brew services start redis (start redis, Need to run Once, it starts again when you log in to your Mac)
+    - redis-cli ping (check redis server is up it will return pong, Only when you want to check that Redis is running)
+    - brew services stop redis (to stop redis)
+    - port is 6379
+- Redis client setup  
+    - npm i redis (https://www.npmjs.com/package/redis)
 
 # info
 - ^ carrot > ^4.19.2 (major.minor.patch)
     - ^: Auto update on 4.X.X (auto update on minor and patch version). to know exact version check package.lock.json file
     - If there is no sign before version it will not auto update
-    - ~: 
+    - ~: TODO PLEASE FIND THE DETAIL
 
 - patch: small changes, bugfix
 - minor: minor feature updates and will support backward compatibility
@@ -214,5 +225,11 @@
         - under doc file we will create yaml file respect to every routes file (routes/auth.js > docs/auth.yaml)
         - We created all yaml file manually. and AI also suggested manual is the correct approach
     - url for swagger - http://localhost:3000/api-docs/#/
+
+- COMMIT#23 - (Redis)
+    - Setup for redis server
+    - Setup for redis client
+    - Create config file for redis
+    - Add in app.js
 
 

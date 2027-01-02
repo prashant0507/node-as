@@ -3,6 +3,8 @@ const connectDB = require("./config/database");
 const User = require('./models/user');
 const cookieParser = require('cookie-parser');
 
+const redisClient = require("./config/redis");
+
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = require("./config/swagger");
 
@@ -22,6 +24,9 @@ app.use("/", authRouter);
 app.use("/", profileRouter);
 app.use("/", requestRouter);
 app.use("/", userRouter);
+
+// not awaited: the app starts even if Redis is down, and the client keeps retrying
+redisClient.connect().catch((err) => console.log("Redis can not be connected: " + err.message));
 
 connectDB()
 .then(async() => {
